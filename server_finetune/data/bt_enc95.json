@@ -1,0 +1,25 @@
+{
+  "tag": "enc95",
+  "tokenizer": "/root/autodl-tmp/kronos_research/server_finetune/finetuned/ashare95_minute/tokenizer/best_model",
+  "predictor": "/root/autodl-tmp/kronos_research/server_finetune/finetuned/ashare95_minute/basemodel/best_model",
+  "n_val": 2465,
+  "individual": {
+    "ann_excess_nc": 0.22557291388511658,
+    "ann_excess_wc": 0.10457292944192886,
+    "ir_wc": 2.1616665311881813,
+    "max_drawdown_wc": -0.011848628520965576,
+    "win_rate": 0.5,
+    "n_days": 26,
+    "rank_ic": 0.04909431212171857,
+    "turnover": 1.0
+  },
+  "sector": {
+    "ann_excess_nc": 0.3570172190666199,
+    "ann_excess_wc": 0.23601724207401276,
+    "ir_wc": 2.500210965411392,
+    "max_drawdown_wc": -0.021834254264831543,
+    "win_rate": 0.5384615384615384,
+    "n_days": 26,
+    "turnover": 0.68
+  }
+}

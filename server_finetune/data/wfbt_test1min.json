@@ -1,0 +1,71 @@
+{
+  "tag": "test1min",
+  "config": {
+    "repr": "data/repr_enc95.npz",
+    "merged": "data/ashare_minute.parquet",
+    "labels": "data/labels.parquet",
+    "target": "sector_rot",
+    "top_k": 2,
+    "min_hold": 3,
+    "smooth": 1,
+    "thresh": 0.0,
+    "retrain_every": 10,
+    "tag": "test1min"
+  },
+  "metrics": {
+    "ann_abs_wc": -0.6640157602576656,
+    "ann_excess_wc": -0.05300160378495117,
+    "sharpe_excess": -0.2611245373325173,
+    "win_rate": 0.5,
+    "avg_turnover": 0.1875,
+    "n_switch": 2,
+    "n_days": 8,
+    "max_drawdown": -0.03329037761272724
+  },
+  "baseline_daily": {
+    "ann_abs_wc": -0.004218320363049687,
+    "ann_excess_wc": 0.6067958361096647,
+    "sharpe_excess": 2.460280138142823,
+    "win_rate": 0.375,
+    "avg_turnover": 0.25,
+    "n_switch": 3,
+    "n_days": 8,
+    "max_drawdown": -0.027639308193215584
+  },
+  "bootstrap": {
+    "ann_excess_mean": -0.8882524379191891,
+    "ann_excess_ci95": [
+      -1.8173465692558726,
+      -0.0025566868434220742
+    ],
+    "sharpe_mean": -5.0251914134674776,
+    "sharpe_ci95": [
+      -11.28156995092507,
+      -0.0316527099443402
+    ],
+    "p_ann_gt0": 0.0,
+    "p_sharpe_gt0": 0.0,
+    "n_boot": 5000,
+    "block": 5
+  },
+  "equity_excess": [
+    1.0237269034924557,
+    1.020452052064091,
+    0.9972295304126187,
+    0.9896466483028838,
+    0.9915498957990785,
+    0.9966258889709669,
+    0.9996578030069598,
+    0.9976548685912319
+  ],
+  "dates": [
+    "2026-05-26",
+    "2026-05-27",
+    "2026-05-28",
+    "2026-05-29",
+    "2026-06-01",
+    "2026-06-02",
+    "2026-06-03",
+    "2026-06-04"
+  ]
+}

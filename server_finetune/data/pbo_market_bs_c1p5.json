@@ -1,0 +1,32 @@
+{
+  "n_blocks": 16,
+  "n_combinations": 12870,
+  "n_strategies": 13,
+  "T": 1436,
+  "PBO": 0.7548562548562548,
+  "logit_mean": -0.6298749845284322,
+  "logit_median": -0.587786664902119,
+  "oos_best_sharpe_daily_mean": 0.0018503445076486628,
+  "p_oos_best_sharpe_le0": 0.445998445998446,
+  "is_best_sharpe_daily_mean": 0.047277048754832116,
+  "perf_degradation_slope": -0.4823062757133123,
+  "perf_degradation_intercept": 0.02231568119980874,
+  "tag": "market_bs_c1p5",
+  "target": "sector_rot",
+  "cost_bps": 1.5,
+  "strategies": [
+    "long_only_topk_sm1_rb1",
+    "long_only_topk_sm5_rb1",
+    "long_only_topk_sm5_rb5",
+    "longshort_kk_sm1_rb1",
+    "longshort_kk_sm5_rb5",
+    "rank_neutral_sm1_rb1",
+    "rank_neutral_sm5_rb5",
+    "rank_neutral_sm10_rb10",
+    "z_neutral_sm1_rb1",
+    "z_neutral_sm3_rb3",
+    "z_neutral_sm5_rb5",
+    "z_neutral_sm10_rb10",
+    "z_neutral_sm20_rb20"
+  ]
+}

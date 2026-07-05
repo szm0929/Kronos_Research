@@ -1,0 +1,16 @@
+{
+  "tag": "tfmkt_c1p5",
+  "candidate": "signal_k0.3",
+  "T_obs": 1436,
+  "sr_daily": 0.07591073532886489,
+  "sr_annual": 1.180893905749747,
+  "skew": 0.42264148008611896,
+  "kurtosis_pearson": 6.6197437842801365,
+  "n_trials": 176,
+  "var_sr_daily": 0.000835656153557286,
+  "sr0_daily_benchmark": 0.07872927347691236,
+  "sr0_annual_benchmark": 1.2247400693751285,
+  "PSR_vs0_single_test": 0.9981970518972163,
+  "DSR_deflated": 0.45696840950520917,
+  "significant_after_deflation_0.95": false
+}

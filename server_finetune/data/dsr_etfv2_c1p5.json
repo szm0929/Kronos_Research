@@ -1,0 +1,16 @@
+{
+  "tag": "etfv2_c1p5",
+  "candidate": "z_neutral_sm5_rb5",
+  "T_obs": 343,
+  "sr_daily": 0.06294259755963788,
+  "sr_annual": 0.9791570263181472,
+  "skew": 0.3212616978834991,
+  "kurtosis_pearson": 5.838040843099475,
+  "n_trials": 171,
+  "var_sr_daily": 0.0018101253447790331,
+  "sr0_daily_benchmark": 0.11546494616650146,
+  "sr0_annual_benchmark": 1.7962130213208025,
+  "PSR_vs0_single_test": 0.8796217210147618,
+  "DSR_deflated": 0.1638172599170868,
+  "significant_after_deflation_0.95": false
+}

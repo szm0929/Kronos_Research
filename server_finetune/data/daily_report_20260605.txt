@@ -1,0 +1,22 @@
+Loading weights from local directory
+Loading weights from local directory
+
+====================================================
+ 行业轮动日报  2026-06-05   动作: 建仓
+====================================================
+ 行业强弱排名(横截面标准化):
+   银行      (bank       ) +1.54  ◀ 持有
+   食品饮料    (food       ) +0.49  ◀ 持有
+   医药      (pharma     ) +0.11
+   券商      (broker     ) -0.04
+   新能源/电力设备(newenergy  ) -0.76
+   电子      (electronics) -1.34
+
+ 今日持有行业: ['银行', '食品饮料']
+ 多头成分股清单:
+   [银行] sh600000 sh600036 sh601166 sh601398 sh601939 sh601288 sh600016 sh601328 sh601169 sh600015 sh601009 sz002142 sh600926 sh601229 sh601818 sh600919
+   [食品饮料] sh600519 sz000858 sh600887 sz000568 sh603288 sz002304 sh600809 sz000596 sh600600 sz000729 sz002568 sh603369 sz002557 sh600872 sz000895 sh603517
+
+ 持仓状态已更新 -> /root/autodl-tmp/kronos_research/server_finetune/data/positions.json (hold_age=0)
+ 生成时间: 2026-06-09 19:59:16
+__EXIT__

@@ -1,0 +1,50 @@
+# Kronos A 股分钟级微调配置 (替代 zero-shot)
+# 路径默认按服务器 /root/autodl-tmp/kronos_research 约定; 若上传到别处请整体替换前缀。
+
+data:
+  # prepare_data.py 产出的合并多股 parquet (MultiStockKlineDataset 直接读)
+  data_path: "/root/autodl-tmp/kronos_research/server_finetune/data/ashare_minute.parquet"
+  lookback_window: 256      # 约 1 个交易日(240根)+ 余量
+  predict_window: 48        # 预测下午 ~半个交易日
+  max_context: 256
+  clip: 5.0
+  train_ratio: 0.85
+  val_ratio: 0.15
+  test_ratio: 0.0
+
+training:
+  tokenizer_epochs: 8
+  basemodel_epochs: 8
+  batch_size: 32            # vGPU-48GB 下 Kronos-base 可用 32~64
+  log_interval: 50
+  num_workers: 8
+  seed: 42
+  tokenizer_learning_rate: 0.0001
+  predictor_learning_rate: 0.00002   # 微调小数据, 比从头训练小一个量级
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  adam_weight_decay: 0.1
+  accumulation_steps: 1
+
+model_paths:
+  # 用本地已下载好的官方权重作为微调起点 (随仓库一起上传)
+  pretrained_tokenizer: "/root/autodl-tmp/kronos_research/demo/models/Kronos-Tokenizer-base"
+  pretrained_predictor: "/root/autodl-tmp/kronos_research/demo/models/Kronos-base"
+  exp_name: "ashare_base_minute"
+  base_path: "/root/autodl-tmp/kronos_research/server_finetune/finetuned"
+  base_save_path: ""          # 留空自动 = {base_path}/{exp_name}
+  finetuned_tokenizer: ""     # 留空自动 = {base_path}/{exp_name}/tokenizer/best_model
+  tokenizer_save_name: "tokenizer"
+  basemodel_save_name: "basemodel"
+
+experiment:
+  name: "kronos_ashare_finetune"
+  description: "Finetune Kronos-base on A-share 1-min klines (48 stocks, 6 sectors)"
+  use_comet: false
+  train_tokenizer: true
+  train_basemodel: true
+  skip_existing: false
+
+device:
+  use_cuda: true
+  device_id: 0

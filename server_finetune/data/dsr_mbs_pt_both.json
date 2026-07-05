@@ -1,0 +1,16 @@
+{
+  "tag": "mbs_pt_both",
+  "candidate": "signal_k0.3",
+  "T_obs": 1436,
+  "sr_daily": 0.10613478513370818,
+  "sr_annual": 1.651069778332089,
+  "skew": 0.27840098863658447,
+  "kurtosis_pearson": 4.991101015354213,
+  "n_trials": 12,
+  "var_sr_daily": 0.0002632194453869937,
+  "sr0_daily_benchmark": 0.02700996508693778,
+  "sr0_annual_benchmark": 0.42017644839688323,
+  "PSR_vs0_single_test": 0.9999752369086409,
+  "DSR_deflated": 0.9987575725739559,
+  "significant_after_deflation_0.95": true
+}

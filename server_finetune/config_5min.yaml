@@ -1,0 +1,48 @@
+# Kronos 微调配置 —— 2 年 5 分钟数据(95 股, 448 交易日, 204 万行)。
+# 解决 129 天样本瓶颈; lookback=192(~4 个交易日) 利用更长上下文(已验证更长 lookback 提升 IC)。
+
+data:
+  data_path: "/root/autodl-tmp/kronos_research/server_finetune/data/ashare_5min.parquet"
+  lookback_window: 192      # 5 分钟 48 根/日 -> ~4 个交易日
+  predict_window: 24        # 预测下午 ~半日
+  max_context: 256
+  clip: 5.0
+  train_ratio: 0.85
+  val_ratio: 0.15
+  test_ratio: 0.0
+
+training:
+  tokenizer_epochs: 12
+  basemodel_epochs: 14
+  batch_size: 32
+  log_interval: 200
+  num_workers: 12
+  seed: 42
+  tokenizer_learning_rate: 0.0001
+  predictor_learning_rate: 0.00002
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  adam_weight_decay: 0.1
+  accumulation_steps: 1
+
+model_paths:
+  pretrained_tokenizer: "/root/autodl-tmp/kronos_research/demo/models/Kronos-Tokenizer-base"
+  pretrained_predictor: "/root/autodl-tmp/kronos_research/demo/models/Kronos-base"
+  exp_name: "ashare5min_minute"
+  base_path: "/root/autodl-tmp/kronos_research/server_finetune/finetuned"
+  base_save_path: ""
+  finetuned_tokenizer: ""
+  tokenizer_save_name: "tokenizer"
+  basemodel_save_name: "basemodel"
+
+experiment:
+  name: "kronos_ashare5min"
+  description: "Finetune Kronos-base on 2yr 5-min klines (95 stocks, 448 days)"
+  use_comet: false
+  train_tokenizer: true
+  train_basemodel: true
+  skip_existing: false
+
+device:
+  use_cuda: true
+  device_id: 0

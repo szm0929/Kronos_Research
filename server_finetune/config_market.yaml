@@ -1,0 +1,49 @@
+# Kronos 微调 —— 全市场扩池(378 股, 13 个一级行业, 2 年 5 分钟, 813 万行)。
+# 控制变量: lookback=192 与 ashare5min_minute 一致, 唯一变量是股票数 95->378(样本 4 倍),
+# 用于检验「全市场扩池」能否把行业轮动信号推过 95% 显著线。
+
+data:
+  data_path: "/root/autodl-tmp/kronos_research/server_finetune/data/ashare_market_5min.parquet"
+  lookback_window: 192
+  predict_window: 24
+  max_context: 256
+  clip: 5.0
+  train_ratio: 0.85
+  val_ratio: 0.15
+  test_ratio: 0.0
+
+training:
+  tokenizer_epochs: 8
+  basemodel_epochs: 10
+  batch_size: 48
+  log_interval: 300
+  num_workers: 12
+  seed: 42
+  tokenizer_learning_rate: 0.0001
+  predictor_learning_rate: 0.00002
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  adam_weight_decay: 0.1
+  accumulation_steps: 1
+
+model_paths:
+  pretrained_tokenizer: "/root/autodl-tmp/kronos_research/demo/models/Kronos-Tokenizer-base"
+  pretrained_predictor: "/root/autodl-tmp/kronos_research/demo/models/Kronos-base"
+  exp_name: "ashare_market"
+  base_path: "/root/autodl-tmp/kronos_research/server_finetune/finetuned"
+  base_save_path: ""
+  finetuned_tokenizer: ""
+  tokenizer_save_name: "tokenizer"
+  basemodel_save_name: "basemodel"
+
+experiment:
+  name: "kronos_ashare_market"
+  description: "Finetune Kronos-base on full-market 378 stocks (13 sectors, 2yr 5-min)"
+  use_comet: false
+  train_tokenizer: true
+  train_basemodel: true
+  skip_existing: false
+
+device:
+  use_cuda: true
+  device_id: 0

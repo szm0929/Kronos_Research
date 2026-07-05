@@ -1,0 +1,53 @@
+# ============================================================
+# Kronos_Research .gitignore
+# 目标：开源"必要的代码 + 文档 + 图表 + 结果 JSON"，
+# 排除大体量的原始数据、模型权重、缓存与第三方仓库副本。
+# ============================================================
+
+# ---- 大体量数据与模型权重（不适合入库）----
+*.npz
+*.npy
+*.parquet
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.h5
+*.feather
+
+# ---- 微调产物 / 服务器回传 / 缓存 ----
+server_finetune/finetuned/
+server_finetune/results_from_server/
+server_finetune/logs/
+demo/models/
+demo/cache/
+demo/output/
+demo/data/
+**/__pycache__/
+*.pyc
+
+# ---- 第三方仓库副本（通过 README 链接引用，不 vendor 进本仓）----
+Kronos-master/
+RD-Agent-main/
+Research-Paper-Writing-Skills/
+
+# ---- 外部论文 PDF / 内部申请文档 / 无关大文件 ----
+2508.02739v1.pdf
+立项申请书.pdf
+*.log
+selector.log
+
+# ---- 结项报告（不开源，仅本地保留）----
+paper/
+
+# ---- 保留实验图表与结果证据（显式取消忽略）----
+!server_finetune/data/
+!server_finetune/data/*.png
+!server_finetune/data/*.json
+!server_finetune/data/*.csv
+
+# ---- 系统/编辑器杂项 ----
+.DS_Store
+.ipynb_checkpoints/
+*.swp

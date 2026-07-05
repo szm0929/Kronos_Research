@@ -1,0 +1,16 @@
+{
+  "tag": "mbs_d128L3",
+  "candidate": "signal_k0.3",
+  "T_obs": 1436,
+  "sr_daily": 0.08085221941615368,
+  "sr_annual": 1.257765357709188,
+  "skew": 0.5966591331195434,
+  "kurtosis_pearson": 7.333858319703833,
+  "n_trials": 12,
+  "var_sr_daily": 5.221430518966293e-05,
+  "sr0_daily_benchmark": 0.012029838294975817,
+  "sr0_annual_benchmark": 0.18714036516901034,
+  "PSR_vs0_single_test": 0.9991034569259102,
+  "DSR_deflated": 0.9960688701266732,
+  "significant_after_deflation_0.95": true
+}

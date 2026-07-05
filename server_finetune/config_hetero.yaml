@@ -1,0 +1,48 @@
+# Kronos 异质股票池微调配置 —— 地产/汽车/传媒/计算机/军工/有色 (47 股, 与主池零重叠)。
+# 检验微调 + predictor 编码器在跨行业、更异质标的上的泛化。
+
+data:
+  data_path: "/root/autodl-tmp/kronos_research/server_finetune/data/hetero_minute.parquet"
+  lookback_window: 256
+  predict_window: 48
+  max_context: 256
+  clip: 5.0
+  train_ratio: 0.85
+  val_ratio: 0.15
+  test_ratio: 0.0
+
+training:
+  tokenizer_epochs: 6
+  basemodel_epochs: 6
+  batch_size: 48
+  log_interval: 100
+  num_workers: 12
+  seed: 42
+  tokenizer_learning_rate: 0.0001
+  predictor_learning_rate: 0.00002
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  adam_weight_decay: 0.1
+  accumulation_steps: 1
+
+model_paths:
+  pretrained_tokenizer: "/root/autodl-tmp/kronos_research/demo/models/Kronos-Tokenizer-base"
+  pretrained_predictor: "/root/autodl-tmp/kronos_research/demo/models/Kronos-base"
+  exp_name: "ashare_hetero_minute"
+  base_path: "/root/autodl-tmp/kronos_research/server_finetune/finetuned"
+  base_save_path: ""
+  finetuned_tokenizer: ""
+  tokenizer_save_name: "tokenizer"
+  basemodel_save_name: "basemodel"
+
+experiment:
+  name: "kronos_ashare_hetero_finetune"
+  description: "Finetune Kronos-base on 47 heterogeneous A-share stocks (6 fresh sectors)"
+  use_comet: false
+  train_tokenizer: true
+  train_basemodel: true
+  skip_existing: false
+
+device:
+  use_cuda: true
+  device_id: 0

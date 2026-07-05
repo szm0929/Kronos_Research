@@ -1,0 +1,385 @@
+{
+  "tag": "bs_kro",
+  "cost_bps": 5.0,
+  "baseline_tf": {
+    "span": 30,
+    "ls_net_sharpe": 2.035852706298444,
+    "ls_ci_lo": 0.09606048885389225,
+    "ls_turn": 0.15139837238255247,
+    "rank_ic": 0.05863947060799429,
+    "lo_net_sharpe": 0.9456884650264719
+  },
+  "candidates": [
+    {
+      "round": 1,
+      "expr": "csz_tf + 0.3 * csz_rev5 * sign(csz_volz) * (1 + tanh(csz_kro_mxp - 0.5)) - 0.2 * csz_rng * abs(csz_rskew)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.318778543537424,
+        "ls_ci_lo": 0.13285751360697448,
+        "ls_turn": 0.14086290971748835,
+        "rank_ic": 0.06102156313047828,
+        "lo_net_sharpe": 0.9535942957076557
+      }
+    },
+    {
+      "round": 2,
+      "expr": "csz_tf + 0.25 * (csz_rev5 * tanh(csz_volz)) * (1 + 0.5 * tanh(csz_kro_mxp - 0.6)) - 0.15 * csz_rng * (csz_rskew - 0.1) + 0.1 * csz_mom_h2 * sign(csz_mom) * (1 - tanh(csz_kro_ent - 0.3))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 1.4723351874592894,
+        "ls_ci_lo": 0.0537126690600327,
+        "ls_turn": 0.16417500953805586,
+        "rank_ic": 0.0462411897288943,
+        "lo_net_sharpe": 0.28843294106327355
+      }
+    },
+    {
+      "round": 3,
+      "expr": "csz_tf + 0.35 * csz_rev5 * tanh(csz_volz) * (1 + 0.4 * (csz_kro_mxp - csz_kro_ent)) - 0.15 * csz_rng * clip(csz_rskew, -1, 1) + 0.1 * csz_mom_h2 * sign(csz_mom) * exp(-2 * csz_kro_ent)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 0.070330819238739,
+        "ls_ci_lo": -0.0371469913448066,
+        "ls_turn": 0.025746746500219773,
+        "rank_ic": 0.002656889527503568,
+        "lo_net_sharpe": -1.1039607023722786
+      }
+    },
+    {
+      "round": 4,
+      "expr": "csz_tf + 0.3 * csz_rev5 * tanh(csz_volz) * (1 + 0.6 * (csz_kro_mxp - 0.5)) - 0.2 * csz_rng * abs(csz_rskew) * (1 - tanh(csz_kro_ent - 0.4)) + 0.1 * csz_mom_h2 * sign(csz_mom) * (1 - exp(-csz_kro_cn))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.2288652126881634,
+        "ls_ci_lo": 0.12986261711866673,
+        "ls_turn": 0.13641644889996984,
+        "rank_ic": 0.06241324708179051,
+        "lo_net_sharpe": 0.9347492189203006
+      }
+    },
+    {
+      "round": 5,
+      "expr": "csz_tf + 0.3 * csz_rev5 * sign(csz_volz) * (1 + tanh(csz_kro_mxp - 0.5)) - 0.2 * csz_rng * abs(csz_rskew) + 0.08 * csz_mom_h2 * sign(csz_mom) * (1 - tanh(csz_kro_ent - 0.3)) * (1 + 0.5 * tanh(csz_kro_cn - 0.4))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.0373531185104805,
+        "ls_ci_lo": 0.11105354974988187,
+        "ls_turn": 0.1463785554572493,
+        "rank_ic": 0.058944488419192934,
+        "lo_net_sharpe": 0.7625494527301954
+      }
+    },
+    {
+      "round": 6,
+      "expr": "csz_tf + 0.25 * csz_rev5 * tanh(2 * csz_volz) * (1 + tanh(csz_kro_mxp - 0.4)) + 0.15 * csz_mom_h2 * sign(csz_mom) * (1 - tanh(2 * csz_kro_ent)) - 0.15 * csz_rng * tanh(1.5 * csz_rskew) * (1 - exp(-csz_kro_cn))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 1.0364689565586445,
+        "ls_ci_lo": 0.02276924680966411,
+        "ls_turn": 0.1724887410771195,
+        "rank_ic": 0.043256469182236065,
+        "lo_net_sharpe": 0.04709244095313024
+      }
+    },
+    {
+      "round": 7,
+      "expr": "csz_tf + 0.3 * csz_rev5 * sign(csz_volz) * (1 + tanh(csz_kro_mxp - 0.5)) - 0.2 * csz_rng * abs(csz_rskew) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 - tanh(csz_kro_ent - 0.25)) * (1 + 0.4 * tanh(csz_kro_cn - 0.3))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.0120128246667113,
+        "ls_ci_lo": 0.10697559693674437,
+        "ls_turn": 0.14920775005959064,
+        "rank_ic": 0.05772334288205003,
+        "lo_net_sharpe": 0.6327596934260068
+      }
+    },
+    {
+      "round": 8,
+      "expr": "csz_tf + 0.35 * csz_rev5 * tanh(1.5 * csz_volz) * (1 + 0.7 * tanh(csz_kro_mxp - 0.4) * (1 - tanh(csz_kro_ent - 0.5))) - 0.18 * csz_rng * abs(csz_rskew) * (1 - tanh(1.2 * csz_kro_ent)) + 0.1 * csz_mom_h2 * sign(csz_mom) * (1 - tanh(2 * csz_kro_ent)) * tanh(csz_kro_cn / 0.8)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 1.976643263490219,
+        "ls_ci_lo": 0.10454907356575542,
+        "ls_turn": 0.14428639926814552,
+        "rank_ic": 0.05873994773155799,
+        "lo_net_sharpe": 0.5567450936016147
+      }
+    },
+    {
+      "round": 9,
+      "expr": "csz_tf + 0.3 * csz_rev5 * tanh(0.8 * csz_volz) * (1 + tanh(1.2 * (csz_kro_mxp - 0.5))) - 0.25 * csz_rng * tanh(1.5 * csz_rskew) * (1 - tanh(1.5 * (csz_kro_ent - 0.4))) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(0.8 * (csz_kro_cn - 0.3)))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 1.6467113511785356,
+        "ls_ci_lo": 0.06628250132997626,
+        "ls_turn": 0.16245376731128683,
+        "rank_ic": 0.0486886340168945,
+        "lo_net_sharpe": 0.17399593401907099
+      }
+    },
+    {
+      "round": 10,
+      "expr": "csz_tf + 0.3 * csz_rev5 * tanh(csz_volz) * (1 + tanh(csz_kro_mxp - 0.5)) - 0.2 * csz_rng * abs(csz_rskew) * (1 - tanh(csz_kro_ent - 0.4)) + 0.1 * csz_mom_h2 * sign(csz_mom) * (1 - exp(-csz_kro_cn)) + 0.05 * csz_vwapdev * sign(csz_mom) * tanh(csz_kro_cn)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.3120873914258846,
+        "ls_ci_lo": 0.1364427153298704,
+        "ls_turn": 0.1355344116625934,
+        "rank_ic": 0.06313732327673324,
+        "lo_net_sharpe": 0.8998999437938126
+      }
+    },
+    {
+      "round": 11,
+      "expr": "csz_tf + 0.3 * csz_rev5 * sign(csz_volz) * (1 + tanh(csz_kro_mxp - 0.5)) - 0.2 * csz_rng * abs(csz_rskew) * (1 - 0.5 * tanh(csz_kro_ent - 0.3)) + 0.1 * csz_mom_h2 * sign(csz_mom) * (1 - 0.6 * tanh(csz_kro_cn - 0.4)) - 0.08 * csz_vwapdev * sign(csz_rev5) * tanh(csz_kro_ent)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.2025803532931922,
+        "ls_ci_lo": 0.12575048688065946,
+        "ls_turn": 0.14050396753976513,
+        "rank_ic": 0.061407784250314484,
+        "lo_net_sharpe": 0.8836703084761766
+      }
+    },
+    {
+      "round": 12,
+      "expr": "csz_tf + 0.3 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.8 * tanh(csz_kro_mxp - 0.5)) - 0.18 * csz_rng * abs(csz_rskew) * (1 - tanh(1.5 * (csz_kro_ent - 0.3))) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 - exp(-1.5 * csz_kro_cn)) + 0.06 * csz_vwapdev * sign(csz_rev5) * (1 - tanh(csz_kro_ent))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.110567774239717,
+        "ls_ci_lo": 0.11037014792241323,
+        "ls_turn": 0.1443269678185001,
+        "rank_ic": 0.05829554312668174,
+        "lo_net_sharpe": 0.6916216240858886
+      }
+    },
+    {
+      "round": 13,
+      "expr": "csz_tf + 0.3 * csz_rev5 * tanh(csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) - 0.2 * csz_rng * abs(csz_rskew) * (1 - 0.8 * tanh(csz_kro_ent)) + 0.1 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.356323006346109,
+        "ls_ci_lo": 0.1362957164955199,
+        "ls_turn": 0.1369543464538901,
+        "rank_ic": 0.06276086848250086,
+        "lo_net_sharpe": 1.1155935997204438
+      }
+    },
+    {
+      "round": 14,
+      "expr": "csz_tf + 0.32 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.6 * tanh(2.5 * csz_kro_mxp - 1.2) * (1 - 0.5 * tanh(csz_kro_ent - 0.6))) - 0.22 * csz_rng * abs(csz_rskew) * (1 - tanh(1.8 * csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 - exp(-1.2 * csz_kro_cn)) * (1 - 0.4 * tanh(csz_kro_ent)) + 0.04 * csz_vwapdev * sign(csz_mom) * tanh(0.8 * csz_kro_cn) * (1 - 0.6 * tanh(csz_kro_ent))",
+      "res": {
+        "span": 15,
+        "ls_net_sharpe": 2.208328276342999,
+        "ls_ci_lo": 0.11595136440889517,
+        "ls_turn": 0.22189281180002204,
+        "rank_ic": 0.06142543777714667,
+        "lo_net_sharpe": 0.32019127481773363
+      }
+    },
+    {
+      "round": 15,
+      "expr": "csz_tf + 0.3 * csz_rev5 * tanh(csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) - 0.2 * csz_rng * abs(csz_rskew) * (1 - 0.8 * tanh(csz_kro_ent)) + 0.1 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent)) + 0.02 * csz_mom * sign(csz_rev5) * tanh(0.5 * csz_volz) * (1 - 0.6 * tanh(csz_kro_ent))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.3831940998166252,
+        "ls_ci_lo": 0.13895351913948698,
+        "ls_turn": 0.13692683259410773,
+        "rank_ic": 0.06275025543072017,
+        "lo_net_sharpe": 1.1162892780339881
+      }
+    },
+    {
+      "round": 16,
+      "expr": "csz_tf + 0.35 * csz_rev5 * tanh(csz_volz) * (1 + 0.6 * tanh(2.5 * csz_kro_mxp - 1.2)) - 0.22 * csz_rng * abs(csz_rskew) * (1 - tanh(1.8 * csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 - exp(-1.2 * csz_kro_cn)) + 0.04 * csz_vwapdev * sign(csz_mom) * tanh(0.8 * csz_kro_cn) * (1 - 0.5 * tanh(csz_kro_ent)) + 0.02 * csz_mom * sign(csz_rev5) * (1 - tanh(csz_kro_ent))",
+      "res": {
+        "span": 15,
+        "ls_net_sharpe": 2.1751790515486342,
+        "ls_ci_lo": 0.11348367421493709,
+        "ls_turn": 0.22065572678593673,
+        "rank_ic": 0.06129839958265101,
+        "lo_net_sharpe": 0.30234833539398936
+      }
+    },
+    {
+      "round": 17,
+      "expr": "csz_tf + 0.32 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) * (1 - 0.3 * tanh(csz_kro_ent - 0.5)) - 0.18 * csz_rng * abs(csz_rskew) * (1 - 0.9 * tanh(csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) * (1 - 0.4 * tanh(csz_kro_ent)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 1))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.4236417805842136,
+        "ls_ci_lo": 0.13621135243164328,
+        "ls_turn": 0.13742683859051366,
+        "rank_ic": 0.06047878744559268,
+        "lo_net_sharpe": 1.2186262378938344
+      }
+    },
+    {
+      "round": 18,
+      "expr": "csz_tf + 0.32 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) * (1 - 0.3 * tanh(csz_kro_ent - 0.5)) - 0.18 * csz_rng * abs(csz_rskew) * (1 - 0.9 * tanh(csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) * (1 - 0.4 * tanh(csz_kro_ent)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.04 * csz_mom * sign(csz_rev5) * tanh(0.8 * csz_volz) * (1 - 0.6 * tanh(csz_kro_ent)) * (1 + 0.5 * tanh(csz_kro_cn - 0.3))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.4053834257354456,
+        "ls_ci_lo": 0.13433297193474186,
+        "ls_turn": 0.13810370085849247,
+        "rank_ic": 0.06045382089277631,
+        "lo_net_sharpe": 1.2062056149631015
+      }
+    },
+    {
+      "round": 19,
+      "expr": "csz_tf + 0.34 * csz_rev5 * tanh(1.0 * csz_volz) * (1 + 0.6 * tanh(2.2 * csz_kro_mxp - 1.1)) * (1 - 0.4 * tanh(0.8 * csz_kro_ent - 0.3)) - 0.20 * csz_rng * abs(csz_rskew) * (1 - 0.85 * tanh(1.5 * csz_kro_ent)) + 0.14 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.8 * csz_kro_cn - 0.6)) * (1 - 0.35 * tanh(csz_kro_ent)) - 0.07 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 0.9)) + 0.06 * csz_mom * sign(csz_rev5) * tanh(0.6 * csz_volz) * (1 - 0.5 * tanh(csz_kro_ent)) * (1 + 0.4 * tanh(csz_kro_cn - 0.2))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.3258246199040764,
+        "ls_ci_lo": 0.12880914275700261,
+        "ls_turn": 0.13541901637683,
+        "rank_ic": 0.060365982535059766,
+        "lo_net_sharpe": 1.1903480453458684
+      }
+    },
+    {
+      "round": 20,
+      "expr": "csz_tf + 0.32 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) * (1 - 0.3 * tanh(csz_kro_ent - 0.5)) - 0.18 * csz_rng * abs(csz_rskew) * (1 - 0.9 * tanh(csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) * (1 - 0.4 * tanh(csz_kro_ent)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.04 * csz_mom * sign(csz_rev5) * tanh(0.8 * csz_volz) * (1 - 0.6 * tanh(csz_kro_ent)) * (1 + 0.5 * tanh(csz_kro_cn - 0.3)) + 0.03 * csz_vol * sign(csz_mom_h2) * (1 - 0.5 * tanh(csz_kro_ent)) * tanh(1.2 * csz_kro_cn - 0.4)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.420328588496501,
+        "ls_ci_lo": 0.13476016710391922,
+        "ls_turn": 0.1387693320103826,
+        "rank_ic": 0.060204051568038305,
+        "lo_net_sharpe": 1.2736770733963907
+      }
+    },
+    {
+      "round": 21,
+      "expr": "csz_tf + 0.32 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) * (1 - 0.3 * tanh(csz_kro_ent - 0.5)) - 0.18 * csz_rng * abs(csz_rskew) * (1 - 0.9 * tanh(csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) * (1 - 0.4 * tanh(csz_kro_ent)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.04 * csz_mom * sign(csz_rev5) * tanh(0.8 * csz_volz) * (1 - 0.6 * tanh(csz_kro_ent)) * (1 + 0.5 * tanh(csz_kro_cn - 0.3)) + 0.03 * csz_vol * sign(csz_mom_h2) * (1 - 0.5 * tanh(csz_kro_ent)) * tanh(1.2 * csz_kro_cn - 0.4) + 0.02 * csz_tvol20 * tanh(csz_rev5) * (1 - 0.3 * tanh(csz_kro_ent)) * (1 + 0.4 * tanh(csz_kro_mxp - 0.5)) - 0.01 * csz_rskew * abs(csz_vwapdev)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.398589061026629,
+        "ls_ci_lo": 0.13413489747996674,
+        "ls_turn": 0.13838648723041785,
+        "rank_ic": 0.060129822992529613,
+        "lo_net_sharpe": 1.194173172624023
+      }
+    },
+    {
+      "round": 22,
+      "expr": "csz_tf + 0.30 * csz_rev5 * tanh(1.5 * csz_volz) * (1 + 0.8 * tanh(2.5 * csz_kro_mxp - 1.5)) * (1 - 0.35 * tanh(1.2 * csz_kro_ent - 0.6)) - 0.17 * csz_rng * abs(csz_rskew) * (1 - 0.85 * tanh(1.6 * csz_kro_ent)) + 0.13 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.8 * csz_kro_cn - 0.7)) * (1 - 0.45 * tanh(csz_kro_ent)) - 0.07 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + 0.8 * csz_kro_mxp - 0.8)) + 0.05 * csz_mom * sign(csz_rev5) * tanh(0.7 * csz_volz) * (1 - 0.55 * tanh(csz_kro_ent)) * (1 + 0.6 * tanh(csz_kro_cn - 0.4)) + 0.04 * csz_vol * sign(csz_mom_h2) * (1 - 0.6 * tanh(csz_kro_ent)) * tanh(1.4 * csz_kro_cn - 0.5) - 0.03 * csz_tvol20 * tanh(csz_rev5) * (1 - 0.3 * tanh(csz_kro_ent)) * (1 + 0.5 * tanh(csz_kro_mxp - 0.6)) - 0.02 * csz_rskew * abs(csz_vwapdev) * (1 - 0.7 * tanh(csz_kro_ent + csz_kro_cn - 1)) + 0.01 * csz_mom_h2 * tanh(csz_kro_cn) * sign(csz_rskew) * (1 - 0.4 * tanh(csz_kro_ent))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.3639706640251688,
+        "ls_ci_lo": 0.12940865288915276,
+        "ls_turn": 0.13796552104279516,
+        "rank_ic": 0.06010793546466609,
+        "lo_net_sharpe": 1.226443469898803
+      }
+    },
+    {
+      "round": 23,
+      "expr": "csz_tf + 0.32 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) * (1 - 0.3 * tanh(csz_kro_ent - 0.5)) - 0.18 * csz_rng * abs(csz_rskew) * (1 - 0.9 * tanh(csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) * (1 - 0.4 * tanh(csz_kro_ent)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.04 * csz_mom * sign(csz_rev5) * tanh(0.8 * csz_volz) * (1 - 0.6 * tanh(csz_kro_ent)) * (1 + 0.5 * tanh(csz_kro_cn - 0.3)) + 0.03 * csz_vol * sign(csz_mom_h2) * (1 - 0.5 * tanh(csz_kro_ent)) * tanh(1.2 * csz_kro_cn - 0.4) - 0.02 * csz_rskew * abs(csz_vwapdev) * tanh(0.8 * csz_volz) * (1 - 0.7 * tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.01 * csz_tvol20 * sign(csz_mom) * (1 - 0.3 * tanh(csz_kro_ent)) * tanh(0.6 * csz_kro_cn)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.3941954433739823,
+        "ls_ci_lo": 0.13349261200943302,
+        "ls_turn": 0.13882390184235838,
+        "rank_ic": 0.060285934599760393,
+        "lo_net_sharpe": 1.202940617698551
+      }
+    },
+    {
+      "round": 24,
+      "expr": "csz_tf + 0.32 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) * (1 - 0.3 * tanh(csz_kro_ent - 0.5)) - 0.18 * csz_rng * abs(csz_rskew) * (1 - 0.9 * tanh(csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) * (1 - 0.4 * tanh(csz_kro_ent)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.04 * csz_mom * sign(csz_rev5) * tanh(0.8 * csz_volz) * (1 - 0.6 * tanh(csz_kro_ent)) * (1 + 0.5 * tanh(csz_kro_cn - 0.3)) + 0.03 * csz_vol * sign(csz_mom_h2) * (1 - 0.5 * tanh(csz_kro_ent)) * tanh(1.2 * csz_kro_cn - 0.4) - 0.02 * csz_rskew * abs(csz_vwapdev) * tanh(0.8 * csz_volz) * (1 - 0.7 * tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.01 * csz_tvol20 * sign(csz_mom) * (1 - 0.3 * tanh(csz_kro_ent)) * tanh(0.6 * csz_kro_cn) + 0.05 * csz_rev5 * sign(csz_rng) * tanh(0.5 * csz_kro_mxp) * (1 - 0.4 * tanh(csz_kro_ent)) * (1 + 0.3 * tanh(csz_kro_cn - 0.2))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.431089952970589,
+        "ls_ci_lo": 0.1361009429731849,
+        "ls_turn": 0.1391365825094656,
+        "rank_ic": 0.060317181594732774,
+        "lo_net_sharpe": 1.2514079122197077
+      }
+    },
+    {
+      "round": 25,
+      "expr": "csz_tf + 0.30 * csz_rev5 * tanh(1.0 * csz_volz) * (1 + 0.6 * tanh(2.0 * csz_kro_mxp - 1.0)) * (1 - 0.3 * tanh(1.2 * csz_kro_ent - 0.4)) - 0.16 * csz_rng * abs(csz_rskew) * (1 - 0.85 * tanh(1.5 * csz_kro_ent)) + 0.11 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) * (1 - 0.4 * tanh(csz_kro_ent)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 0.9)) + 0.05 * csz_mom * sign(csz_rev5) * tanh(0.7 * csz_volz) * (1 - 0.5 * tanh(csz_kro_ent)) * (1 + 0.4 * tanh(csz_kro_cn - 0.3)) + 0.03 * csz_vol * sign(csz_mom_h2) * (1 - 0.5 * tanh(csz_kro_ent)) * tanh(1.2 * csz_kro_cn - 0.4) - 0.02 * csz_rskew * abs(csz_vwapdev) * tanh(0.7 * csz_volz) * (1 - 0.6 * tanh(csz_kro_ent + csz_kro_mxp - 1.0)) + 0.01 * csz_tvol20 * sign(csz_mom) * (1 - 0.3 * tanh(csz_kro_ent)) * tanh(0.6 * csz_kro_cn) + 0.04 * csz_rev5 * sign(csz_rng) * tanh(0.5 * csz_kro_mxp) * (1 - 0.35 * tanh(csz_kro_ent)) * (1 + 0.3 * tanh(csz_kro_cn - 0.2)) + 0.02 * csz_mom_h2 * tanh(csz_kro_cn) * sign(csz_rskew) * (1 - 0.4 * tanh(csz_kro_ent))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.404817878716023,
+        "ls_ci_lo": 0.13299661800948745,
+        "ls_turn": 0.14016873509318495,
+        "rank_ic": 0.05984087329997978,
+        "lo_net_sharpe": 1.2118436305537257
+      }
+    },
+    {
+      "round": 26,
+      "expr": "csz_tf + 0.32 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) * (1 - 0.3 * tanh(csz_kro_ent - 0.5)) - 0.18 * csz_rng * abs(csz_rskew) * (1 - 0.9 * tanh(csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) * (1 - 0.4 * tanh(csz_kro_ent)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.04 * csz_mom * sign(csz_rev5) * tanh(0.8 * csz_volz) * (1 - 0.6 * tanh(csz_kro_ent)) * (1 + 0.5 * tanh(csz_kro_cn - 0.3)) + 0.03 * csz_vol * sign(csz_mom_h2) * (1 - 0.5 * tanh(csz_kro_ent)) * tanh(1.2 * csz_kro_cn - 0.4) - 0.02 * csz_rskew * abs(csz_vwapdev) * tanh(0.8 * csz_volz) * (1 - 0.7 * tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.01 * csz_tvol20 * sign(csz_mom) * (1 - 0.3 * tanh(csz_kro_ent)) * tanh(0.6 * csz_kro_cn) + 0.05 * csz_rev5 * sign(csz_rng) * tanh(0.5 * csz_kro_mxp) * (1 - 0.4 * tanh(csz_kro_ent)) * (1 + 0.3 * tanh(csz_kro_cn - 0.2)) + 0.02 * tanh(csz_kro_mxp - 0.5) * (csz_mom_h2 - 0.3 * csz_vwapdev)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.382297364195329,
+        "ls_ci_lo": 0.13246811946217182,
+        "ls_turn": 0.13983924418718052,
+        "rank_ic": 0.060369686545421096,
+        "lo_net_sharpe": 1.2200498021642692
+      }
+    },
+    {
+      "round": 27,
+      "expr": "csz_tf + 0.32 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) * (1 - 0.3 * tanh(csz_kro_ent - 0.5)) - 0.18 * csz_rng * abs(csz_rskew) * (1 - 0.9 * tanh(csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) * (1 - 0.4 * tanh(csz_kro_ent)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.04 * csz_mom * sign(csz_rev5) * tanh(0.8 * csz_volz) * (1 - 0.6 * tanh(csz_kro_ent)) * (1 + 0.5 * tanh(csz_kro_cn - 0.3)) + 0.03 * csz_vol * sign(csz_mom_h2) * (1 - 0.5 * tanh(csz_kro_ent)) * tanh(1.2 * csz_kro_cn - 0.4) - 0.02 * csz_rskew * abs(csz_vwapdev) * tanh(0.8 * csz_volz) * (1 - 0.7 * tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.01 * csz_tvol20 * sign(csz_mom) * (1 - 0.3 * tanh(csz_kro_ent)) * tanh(0.6 * csz_kro_cn) + 0.05 * csz_rev5 * sign(csz_rng) * tanh(0.5 * csz_kro_mxp) * (1 - 0.4 * tanh(csz_kro_ent)) * (1 + 0.3 * tanh(csz_kro_cn - 0.2)) + 0.02 * csz_mom_h2 * sign(csz_rskew) * tanh(csz_kro_cn) * (1 - 0.5 * tanh(csz_kro_ent)) * (1 + 0.4 * tanh(csz_kro_mxp - 0.5))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.4035220898538583,
+        "ls_ci_lo": 0.13365272429411784,
+        "ls_turn": 0.13942521664608676,
+        "rank_ic": 0.06007813824116056,
+        "lo_net_sharpe": 1.237892164295763
+      }
+    },
+    {
+      "round": 28,
+      "expr": "csz_tf + 0.32 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) * (1 - 0.3 * tanh(csz_kro_ent - 0.5)) - 0.18 * csz_rng * abs(csz_rskew) * (1 - 0.9 * tanh(csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) * (1 - 0.4 * tanh(csz_kro_ent)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.04 * csz_mom * sign(csz_rev5) * tanh(0.8 * csz_volz) * (1 - 0.6 * tanh(csz_kro_ent)) * (1 + 0.5 * tanh(csz_kro_cn - 0.3)) + 0.03 * csz_vol * sign(csz_mom_h2) * (1 - 0.5 * tanh(csz_kro_ent)) * tanh(1.2 * csz_kro_cn - 0.4) - 0.02 * csz_rskew * abs(csz_vwapdev) * tanh(0.8 * csz_volz) * (1 - 0.7 * tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.01 * csz_tvol20 * sign(csz_mom) * (1 - 0.3 * tanh(csz_kro_ent)) * tanh(0.6 * csz_kro_cn) + 0.05 * csz_rev5 * sign(csz_rng) * tanh(0.5 * csz_kro_mxp) * (1 - 0.4 * tanh(csz_kro_ent)) * (1 + 0.3 * tanh(csz_kro_cn - 0.2)) + 0.07 * tanh(2 * csz_kro_mxp - 1) * (csz_mom_h2 - 0.3 * csz_vwapdev) * (1 - 0.3 * tanh(csz_kro_ent))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.262769289103429,
+        "ls_ci_lo": 0.12340169033848675,
+        "ls_turn": 0.1414293460308063,
+        "rank_ic": 0.06040415596207847,
+        "lo_net_sharpe": 1.0678516892612528
+      }
+    },
+    {
+      "round": 29,
+      "expr": "csz_tf + 0.32 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) * (1 - 0.3 * tanh(csz_kro_ent - 0.5)) - 0.18 * csz_rng * abs(csz_rskew) * (1 - 0.9 * tanh(csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) * (1 - 0.4 * tanh(csz_kro_ent)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.04 * csz_mom * sign(csz_rev5) * tanh(0.8 * csz_volz) * (1 - 0.6 * tanh(csz_kro_ent)) * (1 + 0.5 * tanh(csz_kro_cn - 0.3)) + 0.03 * csz_vol * sign(csz_mom_h2) * (1 - 0.5 * tanh(csz_kro_ent)) * tanh(1.2 * csz_kro_cn - 0.4) - 0.02 * csz_rskew * abs(csz_vwapdev) * tanh(0.8 * csz_volz) * (1 - 0.7 * tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.01 * csz_tvol20 * sign(csz_mom) * (1 - 0.3 * tanh(csz_kro_ent)) * tanh(0.6 * csz_kro_cn) + 0.05 * csz_rev5 * sign(csz_rng) * tanh(0.5 * csz_kro_mxp) * (1 - 0.4 * tanh(csz_kro_ent)) * (1 + 0.3 * tanh(csz_kro_cn - 0.2)) + 0.03 * csz_mom_h2 * tanh(0.7 * csz_kro_cn) * (1 - 0.6 * tanh(csz_kro_ent)) * (1 + 0.5 * tanh(csz_kro_mxp - 0.6)) * sign(csz_rskew)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.3557559774309307,
+        "ls_ci_lo": 0.13042631749012573,
+        "ls_turn": 0.13934677901567669,
+        "rank_ic": 0.059961811276114246,
+        "lo_net_sharpe": 1.1994993364924997
+      }
+    },
+    {
+      "round": 30,
+      "expr": "csz_tf + 0.32 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) * (1 - 0.3 * tanh(csz_kro_ent - 0.5)) - 0.18 * csz_rng * abs(csz_rskew) * (1 - 0.9 * tanh(csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) * (1 - 0.4 * tanh(csz_kro_ent)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.04 * csz_mom * sign(csz_rev5) * tanh(0.8 * csz_volz) * (1 - 0.6 * tanh(csz_kro_ent)) * (1 + 0.5 * tanh(csz_kro_cn - 0.3)) + 0.03 * csz_vol * sign(csz_mom_h2) * (1 - 0.5 * tanh(csz_kro_ent)) * tanh(1.2 * csz_kro_cn - 0.4) - 0.02 * csz_rskew * abs(csz_vwapdev) * tanh(0.8 * csz_volz) * (1 - 0.7 * tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.01 * csz_tvol20 * sign(csz_mom) * (1 - 0.3 * tanh(csz_kro_ent)) * tanh(0.6 * csz_kro_cn) + 0.05 * csz_rev5 * sign(csz_rng) * tanh(0.5 * csz_kro_mxp) * (1 - 0.4 * tanh(csz_kro_ent)) * (1 + 0.3 * tanh(csz_kro_cn - 0.2)) + 0.06 * tanh(2 * csz_kro_mxp - 1) * (csz_mom_h2 - 0.2 * csz_vwapdev) * (1 - 0.5 * tanh(csz_kro_ent)) * (1 + 0.4 * tanh(csz_kro_cn - 0.3))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.3094214194709886,
+        "ls_ci_lo": 0.12749584146340154,
+        "ls_turn": 0.14066013222285406,
+        "rank_ic": 0.06028099355104745,
+        "lo_net_sharpe": 1.1604092205797731
+      }
+    }
+  ],
+  "best": {
+    "expr": "csz_tf + 0.32 * csz_rev5 * tanh(1.2 * csz_volz) * (1 + 0.7 * tanh(2 * csz_kro_mxp - 1)) * (1 - 0.3 * tanh(csz_kro_ent - 0.5)) - 0.18 * csz_rng * abs(csz_rskew) * (1 - 0.9 * tanh(csz_kro_ent)) + 0.12 * csz_mom_h2 * sign(csz_mom) * (1 + tanh(1.5 * csz_kro_cn - 0.5)) * (1 - 0.4 * tanh(csz_kro_ent)) - 0.06 * csz_vwapdev * abs(csz_rskew) * (1 - tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.04 * csz_mom * sign(csz_rev5) * tanh(0.8 * csz_volz) * (1 - 0.6 * tanh(csz_kro_ent)) * (1 + 0.5 * tanh(csz_kro_cn - 0.3)) + 0.03 * csz_vol * sign(csz_mom_h2) * (1 - 0.5 * tanh(csz_kro_ent)) * tanh(1.2 * csz_kro_cn - 0.4) - 0.02 * csz_rskew * abs(csz_vwapdev) * tanh(0.8 * csz_volz) * (1 - 0.7 * tanh(csz_kro_ent + csz_kro_mxp - 1)) + 0.01 * csz_tvol20 * sign(csz_mom) * (1 - 0.3 * tanh(csz_kro_ent)) * tanh(0.6 * csz_kro_cn) + 0.05 * csz_rev5 * sign(csz_rng) * tanh(0.5 * csz_kro_mxp) * (1 - 0.4 * tanh(csz_kro_ent)) * (1 + 0.3 * tanh(csz_kro_cn - 0.2))",
+    "res": {
+      "span": 30,
+      "ls_net_sharpe": 2.431089952970589,
+      "ls_ci_lo": 0.1361009429731849,
+      "ls_turn": 0.1391365825094656,
+      "rank_ic": 0.060317181594732774,
+      "lo_net_sharpe": 1.2514079122197077
+    }
+  }
+}

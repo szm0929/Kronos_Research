@@ -1,0 +1,49 @@
+# Kronos 微调 —— ETF 原生(17 只行业 ETF, 真实可成交标的, 2 年 5 分钟)。
+# 目的: 在可成交载体(ETF)上端到端重训编码器, 回答「成分股->ETF 迁移失效」是口径错配还是信号本身无效。
+# lookback=192 与 ashare_market 同口径, 唯一变量是标的从成分股换成可成交 ETF。
+
+data:
+  data_path: "/root/autodl-tmp/kronos_research/server_finetune/data/ashare_etf_5min.parquet"
+  lookback_window: 192
+  predict_window: 24
+  max_context: 256
+  clip: 5.0
+  train_ratio: 0.85
+  val_ratio: 0.15
+  test_ratio: 0.0
+
+training:
+  tokenizer_epochs: 8
+  basemodel_epochs: 10
+  batch_size: 48
+  log_interval: 200
+  num_workers: 12
+  seed: 42
+  tokenizer_learning_rate: 0.0001
+  predictor_learning_rate: 0.00002
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  adam_weight_decay: 0.1
+  accumulation_steps: 1
+
+model_paths:
+  pretrained_tokenizer: "/root/autodl-tmp/kronos_research/demo/models/Kronos-Tokenizer-base"
+  pretrained_predictor: "/root/autodl-tmp/kronos_research/demo/models/Kronos-base"
+  exp_name: "ashare_etf"
+  base_path: "/root/autodl-tmp/kronos_research/server_finetune/finetuned"
+  base_save_path: ""
+  finetuned_tokenizer: ""
+  tokenizer_save_name: "tokenizer"
+  basemodel_save_name: "basemodel"
+
+experiment:
+  name: "kronos_ashare_etf"
+  description: "Finetune Kronos-base on 17 tradable sector ETFs (2yr 5-min, native tradable)"
+  use_comet: false
+  train_tokenizer: true
+  train_basemodel: true
+  skip_existing: false
+
+device:
+  use_cuda: true
+  device_id: 0

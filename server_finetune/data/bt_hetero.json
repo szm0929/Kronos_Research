@@ -1,0 +1,25 @@
+{
+  "tag": "hetero",
+  "tokenizer": "/root/autodl-tmp/kronos_research/server_finetune/finetuned/ashare_hetero_minute/tokenizer/best_model",
+  "predictor": "/root/autodl-tmp/kronos_research/server_finetune/finetuned/ashare_hetero_minute/basemodel/best_model",
+  "n_val": 1221,
+  "individual": {
+    "ann_excess_nc": 0.11723402142524719,
+    "ann_excess_wc": -0.0037659837398678064,
+    "ir_wc": -0.0676616444421463,
+    "max_drawdown_wc": -0.01804792881011963,
+    "win_rate": 0.6153846153846154,
+    "n_days": 26,
+    "rank_ic": 0.014522515805535196,
+    "turnover": 1.0
+  },
+  "sector": {
+    "ann_excess_nc": 0.29520726203918457,
+    "ann_excess_wc": 0.17420728504657745,
+    "ir_wc": 2.9076421475958396,
+    "max_drawdown_wc": -0.010704457759857178,
+    "win_rate": 0.6153846153846154,
+    "n_days": 26,
+    "turnover": 0.66
+  }
+}

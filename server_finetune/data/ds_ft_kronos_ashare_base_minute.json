@@ -1,0 +1,29 @@
+{
+  "tag": "ft_kronos_ashare_base_minute",
+  "encoder": "kronos",
+  "tokenizer": "/root/autodl-tmp/kronos_research/server_finetune/finetuned/ashare_base_minute/tokenizer/best_model",
+  "predictor": "/root/autodl-tmp/kronos_research/server_finetune/finetuned/ashare_base_minute/basemodel/best_model",
+  "n_samples": 12215,
+  "n_val": 2465,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "mean_ic_avg": 0.07205874288062551,
+  "mean_ic_std": 0.008560144828175242,
+  "per_task": {
+    "ret_pm": {
+      "avg": 0.0722653883971955,
+      "std": 0.017295283562718092
+    },
+    "style_mom": {
+      "avg": 0.04998931366425019,
+      "std": 0.027221797870910527
+    },
+    "sector_rot": {
+      "avg": 0.0939215265804308,
+      "std": 0.004647096320316383
+    }
+  }
+}

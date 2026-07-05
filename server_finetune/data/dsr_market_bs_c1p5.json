@@ -1,0 +1,16 @@
+{
+  "tag": "market_bs_c1p5",
+  "candidate": "z_neutral_sm5_rb5",
+  "T_obs": 1436,
+  "sr_daily": 0.034654695982274164,
+  "sr_annual": 0.5391005516385338,
+  "skew": -0.16138760794243914,
+  "kurtosis_pearson": 3.734098725927414,
+  "n_trials": 174,
+  "var_sr_daily": 0.0005399610909563406,
+  "sr0_daily_benchmark": 0.06319743828588976,
+  "sr0_annual_benchmark": 0.9831214176425619,
+  "PSR_vs0_single_test": 0.9046614109111868,
+  "DSR_deflated": 0.14056417154502293,
+  "significant_after_deflation_0.95": false
+}

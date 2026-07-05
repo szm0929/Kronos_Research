@@ -1,0 +1,31 @@
+{
+  "n_blocks": 16,
+  "n_combinations": 12870,
+  "n_strategies": 12,
+  "T": 1436,
+  "PBO": 0.8006216006216006,
+  "logit_mean": -0.6725470595172609,
+  "logit_median": -0.4700036292457356,
+  "oos_best_sharpe_daily_mean": 0.07638761566305592,
+  "p_oos_best_sharpe_le0": 7.77000777000777e-05,
+  "is_best_sharpe_daily_mean": 0.0971521171213876,
+  "perf_degradation_slope": -0.7316342047829378,
+  "perf_degradation_intercept": 0.14184068681844872,
+  "tag": "tfwin_d64L2",
+  "cost_bps": 1.5,
+  "strategies": [
+    "signal_k0.1",
+    "signal_k0.2",
+    "signal_k0.3",
+    "signal_k0.5",
+    "signal_k0.8",
+    "signal_k1.0",
+    "mv_k0.1_sh0.6",
+    "mv_k0.2_sh0.6",
+    "mv_k0.3_sh0.6",
+    "mv_k0.5_sh0.6",
+    "mv_k0.8_sh0.6",
+    "mv_k1.0_sh0.6"
+  ],
+  "source": "costopt_mbs_d64L2.json"
+}

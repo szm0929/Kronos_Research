@@ -1,0 +1,29 @@
+{
+  "tag": "zs_token",
+  "encoder": "token",
+  "tokenizer": "/root/autodl-tmp/kronos_research/demo/models/Kronos-Tokenizer-base",
+  "predictor": null,
+  "n_samples": 12215,
+  "n_val": 2465,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "mean_ic_avg": 0.025875129237549848,
+  "mean_ic_std": 0.003757928435061171,
+  "per_task": {
+    "ret_pm": {
+      "avg": 0.02885572058450846,
+      "std": 0.013669475775768014
+    },
+    "style_mom": {
+      "avg": 0.019616608006314262,
+      "std": 0.007948467170273314
+    },
+    "sector_rot": {
+      "avg": 0.029153059121826825,
+      "std": 0.016002189966195242
+    }
+  }
+}

@@ -1,0 +1,52 @@
+# Kronos 微调 —— 全市场 378 股, 更长上下文(lookback 384) + 更深训练(basemodel 18 epoch)。
+# 目的: 在最大真实数据集(813 万行, 13 一级行业)上以「更长 lookback + 更多 epoch」压实统计力,
+#       作为「P1 增强统计力」的真实落地。(48ETF 原始通达信数据需本地重建后上传, 当前会话不可靠,
+#        故改用集群已有的全市场大数据集, 控制变量只动 lookback 与训练深度。)
+# 相对 config_market.yaml 的变化: lookback 192->384, max_context 256->448,
+#       basemodel_epochs 10->18, tokenizer_epochs 8->10, batch 48->32(显存预留), exp_name。
+
+data:
+  data_path: "/root/autodl-tmp/kronos_research/server_finetune/data/ashare_market_5min.parquet"
+  lookback_window: 384
+  predict_window: 24
+  max_context: 448
+  clip: 5.0
+  train_ratio: 0.85
+  val_ratio: 0.15
+  test_ratio: 0.0
+
+training:
+  tokenizer_epochs: 10
+  basemodel_epochs: 18
+  batch_size: 32
+  log_interval: 300
+  num_workers: 12
+  seed: 42
+  tokenizer_learning_rate: 0.0001
+  predictor_learning_rate: 0.00002
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  adam_weight_decay: 0.1
+  accumulation_steps: 1
+
+model_paths:
+  pretrained_tokenizer: "/root/autodl-tmp/kronos_research/demo/models/Kronos-Tokenizer-base"
+  pretrained_predictor: "/root/autodl-tmp/kronos_research/demo/models/Kronos-base"
+  exp_name: "ashare_market_long"
+  base_path: "/root/autodl-tmp/kronos_research/server_finetune/finetuned"
+  base_save_path: ""
+  finetuned_tokenizer: ""
+  tokenizer_save_name: "tokenizer"
+  basemodel_save_name: "basemodel"
+
+experiment:
+  name: "kronos_ashare_market_long"
+  description: "Finetune Kronos-base on full-market 378 stocks, lookback384, deeper (18 epoch)"
+  use_comet: false
+  train_tokenizer: true
+  train_basemodel: true
+  skip_existing: false
+
+device:
+  use_cuda: true
+  device_id: 0

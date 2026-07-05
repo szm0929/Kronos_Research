@@ -1,0 +1,385 @@
+{
+  "tag": "bs",
+  "cost_bps": 5.0,
+  "baseline_tf": {
+    "span": 30,
+    "ls_net_sharpe": 2.035852706298444,
+    "ls_ci_lo": 0.09606048885389225,
+    "ls_turn": 0.15139837238255247,
+    "rank_ic": 0.05863947060799429,
+    "lo_net_sharpe": 0.9456884650264719
+  },
+  "candidates": [
+    {
+      "round": 1,
+      "expr": "csz_tf + 0.3 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.2 * tanh(csz_rskew) * maximum(0, csz_mom_h2)",
+      "res": {
+        "span": 15,
+        "ls_net_sharpe": 1.9038244807906173,
+        "ls_ci_lo": 0.08283820223161296,
+        "ls_turn": 0.24889916137761184,
+        "rank_ic": 0.05303305297287815,
+        "lo_net_sharpe": 0.06622020443152193
+      }
+    },
+    {
+      "round": 2,
+      "expr": "csz_tf + 0.25 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.15 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.1 * where(csz_rng > 0.5, -csz_rev5, 0)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.0588278513713867,
+        "ls_ci_lo": 0.09827965402614844,
+        "ls_turn": 0.16480050356178538,
+        "rank_ic": 0.05309644844249199,
+        "lo_net_sharpe": 0.5335082328955868
+      }
+    },
+    {
+      "round": 3,
+      "expr": "csz_tf + 0.2 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.1 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_mom > 0.3, csz_rev5, -csz_rev5) * exp(-abs(csz_rng))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 1.781690984369158,
+        "ls_ci_lo": 0.0774363397980134,
+        "ls_turn": 0.16612466190095235,
+        "rank_ic": 0.051162833368899964,
+        "lo_net_sharpe": 0.2673222166773055
+      }
+    },
+    {
+      "round": 4,
+      "expr": "csz_tf + 0.3 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.2 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom)",
+      "res": {
+        "span": 15,
+        "ls_net_sharpe": 2.0785807605314996,
+        "ls_ci_lo": 0.0933085605411141,
+        "ls_turn": 0.2480684086378235,
+        "rank_ic": 0.05288391616513218,
+        "lo_net_sharpe": -0.058552814442351546
+      }
+    },
+    {
+      "round": 5,
+      "expr": "csz_tf + 0.3 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.2 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.12 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.08 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1899765077113864,
+        "ls_ci_lo": 0.10405003852021484,
+        "ls_turn": 0.1667899287004854,
+        "rank_ic": 0.04983458348514828,
+        "lo_net_sharpe": 0.4932286864462192
+      }
+    },
+    {
+      "round": 6,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.231943261216188,
+        "ls_ci_lo": 0.10809891701338138,
+        "ls_turn": 0.16750718404962398,
+        "rank_ic": 0.04907775580062634,
+        "lo_net_sharpe": 0.4300283943534802
+      }
+    },
+    {
+      "round": 7,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.05 * sign(csz_mom_h2) * clip(csz_volz, -1, 1) * where(csz_rskew > 0, 1, -1) * tanh(csz_rng)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1964659713272097,
+        "ls_ci_lo": 0.10552410100424926,
+        "ls_turn": 0.16746161571483548,
+        "rank_ic": 0.049085705616832245,
+        "lo_net_sharpe": 0.4022397793527389
+      }
+    },
+    {
+      "round": 8,
+      "expr": "csz_tf + 0.3 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.2 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.12 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.08 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) + 0.06 * tanh(csz_mom_h2) * where(csz_rskew < -0.5, -1, 1) * sign(csz_rev5)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.182457072958205,
+        "ls_ci_lo": 0.10389199299936061,
+        "ls_turn": 0.16623194644947,
+        "rank_ic": 0.04983015342842398,
+        "lo_net_sharpe": 0.46747955671258457
+      }
+    },
+    {
+      "round": 9,
+      "expr": "csz_tf + 0.4 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.3 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.2 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.15 * tanh(csz_vwapdev) * sign(csz_mom) + 0.12 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.1 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.08 * sign(csz_mom_h2) * clip(csz_volz, -1, 1) * where(csz_rskew > 0, 1, -1) * tanh(csz_rng) - 0.05 * tanh(csz_rskew) * where(csz_mom > 0.2, 1, -1) * clip(csz_tvol20, -1, 1)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.0855055122234183,
+        "ls_ci_lo": 0.09613332888560831,
+        "ls_turn": 0.16661425177042255,
+        "rank_ic": 0.04841500590730493,
+        "lo_net_sharpe": 0.1655913359250337
+      }
+    },
+    {
+      "round": 10,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.05 * tanh(csz_rskew) * sign(csz_rev5) * where(csz_volz > 0, 1, -1) * clip(csz_mom_h2, -1, 1)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.218742766550359,
+        "ls_ci_lo": 0.10617782570367311,
+        "ls_turn": 0.16694208840796404,
+        "rank_ic": 0.04911784080478638,
+        "lo_net_sharpe": 0.4523955348928547
+      }
+    },
+    {
+      "round": 11,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.06 * where(csz_rskew < -0.3, -sign(csz_rev5) * clip(csz_volz, -1, 1), sign(csz_rev5) * clip(csz_volz, -1, 1))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1073429938880897,
+        "ls_ci_lo": 0.0992745146965736,
+        "ls_turn": 0.168004527554776,
+        "rank_ic": 0.04886343162800537,
+        "lo_net_sharpe": 0.36983674483360557
+      }
+    },
+    {
+      "round": 12,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.07 * tanh(3 * csz_mom) * sign(csz_rev5) * maximum(0, csz_tvol20 - 0.3) * where(csz_rskew < -0.2, -1, 1)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.089467574857157,
+        "ls_ci_lo": 0.09736115629855091,
+        "ls_turn": 0.16699797317128218,
+        "rank_ic": 0.049004027394452414,
+        "lo_net_sharpe": 0.39879410236895274
+      }
+    },
+    {
+      "round": 13,
+      "expr": "csz_tf + 0.4 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.3 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.2 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.15 * tanh(csz_vwapdev) * sign(csz_mom) + 0.12 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.1 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.08 * sign(csz_mom_h2) * clip(csz_volz, -1, 1) * where(csz_rskew > 0, 1, -1) * tanh(csz_rng) - 0.05 * tanh(csz_rskew) * where(csz_mom > 0.2, 1, -1) * clip(csz_tvol20, -1, 1) + 0.06 * where(csz_rskew < -0.5, clip(csz_mom_h2, -1, 1) * sign(csz_rev5), tanh(csz_mom_h2) * sign(csz_volz))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1164050015274767,
+        "ls_ci_lo": 0.09844842302493496,
+        "ls_turn": 0.16733310519437689,
+        "rank_ic": 0.048411521996765336,
+        "lo_net_sharpe": 0.19373949990312822
+      }
+    },
+    {
+      "round": 14,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.06 * tanh(csz_rskew) * clip(csz_volz, -1, 1) * where(csz_mom_h2 < -0.5, 1, -1) * sign(csz_rev5)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1771126326926975,
+        "ls_ci_lo": 0.1043442874661773,
+        "ls_turn": 0.1674232677198908,
+        "rank_ic": 0.04897861558948141,
+        "lo_net_sharpe": 0.41852725916904526
+      }
+    },
+    {
+      "round": 15,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.05 * tanh(csz_rskew) * where(csz_mom_h2 > 0.3, -clip(csz_volz, -1, 1), clip(csz_volz, -1, 1) * sign(csz_rev5))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1806844054847265,
+        "ls_ci_lo": 0.10393390486431424,
+        "ls_turn": 0.16725717778856408,
+        "rank_ic": 0.04916669077074747,
+        "lo_net_sharpe": 0.35059333844642293
+      }
+    },
+    {
+      "round": 16,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.06 * tanh(2 * csz_mom) * sign(csz_rev5) * where(csz_rng > 0.8, 1, 0) * clip(csz_volz, -1, 1)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.189377320162159,
+        "ls_ci_lo": 0.10518727101709316,
+        "ls_turn": 0.1672414838092761,
+        "rank_ic": 0.04904504461481289,
+        "lo_net_sharpe": 0.4058950366149975
+      }
+    },
+    {
+      "round": 17,
+      "expr": "csz_tf + 0.38 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.28 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.16 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.12 * tanh(csz_vwapdev) * sign(csz_mom) + 0.11 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.09 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.07 * tanh(csz_mom_h2) * sign(csz_volz) * where(csz_rskew > 0.5, -1, 1) * clip(csz_rng, -1, 1)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1367429103670506,
+        "ls_ci_lo": 0.10053074171139567,
+        "ls_turn": 0.16757867179477562,
+        "rank_ic": 0.0484772973292717,
+        "lo_net_sharpe": 0.3427286251306499
+      }
+    },
+    {
+      "round": 18,
+      "expr": "csz_tf + 0.3 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.2 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.08 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.05 * where(csz_mom > 0.1, clip(csz_volz, -1, 1) * sign(csz_rev5), -clip(csz_volz, -1, 1) * tanh(csz_rskew))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1251764360373024,
+        "ls_ci_lo": 0.1007910903136606,
+        "ls_turn": 0.16736233314166585,
+        "rank_ic": 0.049409087888638265,
+        "lo_net_sharpe": 0.3814371630692738
+      }
+    },
+    {
+      "round": 19,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.07 * tanh(csz_mom_h2) * where(csz_rskew < -0.5, 1, -1) * clip(csz_volz, -1, 1) * sign(csz_rev5)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1035467545591175,
+        "ls_ci_lo": 0.10007713615892759,
+        "ls_turn": 0.16723617659121154,
+        "rank_ic": 0.04903262574142905,
+        "lo_net_sharpe": 0.32430577294331087
+      }
+    },
+    {
+      "round": 20,
+      "expr": "csz_tf + 0.4 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.3 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.2 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.12 * tanh(csz_vwapdev) * sign(csz_mom) + 0.12 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.1 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.08 * tanh(csz_rskew) * sign(csz_rev5) * where(csz_volz > 0, 1, -1) * clip(csz_mom_h2, -1, 1) + 0.06 * sign(csz_mom_h2) * clip(csz_volz, -1, 1) * where(csz_rskew > 0, 1, -1) * tanh(csz_rng) - 0.05 * where(csz_mom > 0.1, clip(csz_volz, -1, 1) * sign(csz_rev5), -clip(csz_volz, -1, 1) * tanh(csz_rskew))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1049033739322502,
+        "ls_ci_lo": 0.09836633761301782,
+        "ls_turn": 0.16721724259499332,
+        "rank_ic": 0.04829260681625317,
+        "lo_net_sharpe": 0.10547468925279116
+      }
+    },
+    {
+      "round": 21,
+      "expr": "csz_tf + 0.4 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.3 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.18 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.12 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.1 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.06 * where(csz_mom_h2 > 0.2, -clip(csz_volz, -1, 1) * sign(csz_rev5), clip(csz_volz, -1, 1) * tanh(csz_rskew)) + 0.04 * tanh(csz_mom * csz_rskew) * clip(csz_rev5, -1, 1)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1577765940827223,
+        "ls_ci_lo": 0.10173566146348116,
+        "ls_turn": 0.16651980003820585,
+        "rank_ic": 0.04884927834288998,
+        "lo_net_sharpe": 0.3002081634774412
+      }
+    },
+    {
+      "round": 22,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.06 * where(csz_mom > 0, -maximum(0, csz_mom_h2) * tanh(csz_rskew), maximum(0, -csz_mom_h2) * clip(csz_volz, -1, 1) * sign(csz_rev5))",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.2035646743219295,
+        "ls_ci_lo": 0.1058383578164852,
+        "ls_turn": 0.16650468575983232,
+        "rank_ic": 0.04946459907764681,
+        "lo_net_sharpe": 0.4358532127563541
+      }
+    },
+    {
+      "round": 23,
+      "expr": "csz_tf + 0.38 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.28 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.18 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.12 * tanh(csz_vwapdev) * sign(csz_mom) + 0.12 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.10 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.08 * tanh(2 * csz_mom + csz_rskew) * clip(csz_volz, -1, 1) * sign(csz_rev5) - 0.06 * sign(csz_mom_h2) * clip(csz_rng, -1, 1) * where(csz_mom > 0, 1, -1) * tanh(csz_vwapdev)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.119805681634074,
+        "ls_ci_lo": 0.09899486188448714,
+        "ls_turn": 0.16744417320677335,
+        "rank_ic": 0.048331466814111546,
+        "lo_net_sharpe": 0.2425359469236378
+      }
+    },
+    {
+      "round": 24,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.05 * tanh(csz_mom * csz_volz) * sign(csz_rev5) * where(csz_rskew < -0.3, 1, -1)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.182081627145668,
+        "ls_ci_lo": 0.10438847601786799,
+        "ls_turn": 0.16748496036854216,
+        "rank_ic": 0.049092842027358925,
+        "lo_net_sharpe": 0.44116146970562076
+      }
+    },
+    {
+      "round": 25,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.07 * tanh(csz_mom_h2 * csz_rskew) * clip(csz_volz, -1, 1) * sign(csz_rev5) - 0.05 * where(csz_mom_h2 * csz_rskew > 0.3, clip(csz_volz, -1, 1) * sign(csz_rev5), 0)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.2130323473329794,
+        "ls_ci_lo": 0.10666912621563956,
+        "ls_turn": 0.16708367392121576,
+        "rank_ic": 0.04922259712904343,
+        "lo_net_sharpe": 0.43803598404983585
+      }
+    },
+    {
+      "round": 26,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.06 * where(csz_mom > 0, -maximum(0, csz_mom_h2) * tanh(csz_rskew), maximum(0, -csz_mom_h2) * clip(csz_volz, -1, 1) * sign(csz_rev5)) + 0.04 * tanh(2 * csz_mom + csz_rskew) * clip(csz_volz, -1, 1) * sign(csz_rev5)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.184471880996432,
+        "ls_ci_lo": 0.10471870169173576,
+        "ls_turn": 0.16699204238500456,
+        "rank_ic": 0.04953621701338975,
+        "lo_net_sharpe": 0.4617906380696552
+      }
+    },
+    {
+      "round": 27,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.07 * tanh(csz_mom_h2 * csz_rskew) * clip(csz_volz, -1, 1) * sign(csz_rev5) - 0.05 * where(csz_mom_h2 * csz_rskew > 0.3, clip(csz_volz, -1, 1) * sign(csz_rev5), 0) + 0.04 * sign(csz_mom) * clip(csz_rng - 0.3, 0, 1) * sign(csz_rev5) * where(csz_mom_h2 > 0, 1, -1)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1620437974932583,
+        "ls_ci_lo": 0.10299948719394318,
+        "ls_turn": 0.16662509206875906,
+        "rank_ic": 0.04923857406837395,
+        "lo_net_sharpe": 0.3860135078612339
+      }
+    },
+    {
+      "round": 28,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.06 * tanh(csz_rskew * csz_volz) * sign(csz_rev5) * where(csz_mom_h2 < 0, 1, 0) - 0.04 * where(csz_mom_h2 * csz_rskew > 0.2, clip(csz_volz, -1, 1) * sign(csz_rev5), 0) + 0.03 * tanh(csz_mom * csz_vwapdev) * sign(csz_rev5) * where(csz_rng < 0.3, 1, -1)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1212713489443185,
+        "ls_ci_lo": 0.10040238385205769,
+        "ls_turn": 0.1668594000000551,
+        "rank_ic": 0.04925499641576941,
+        "lo_net_sharpe": 0.3571553826635216
+      }
+    },
+    {
+      "round": 29,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.07 * tanh(csz_rskew * csz_volz) * sign(csz_rev5) * where(csz_mom_h2 > 0, 1, -1) + 0.05 * tanh(2 * csz_mom_h2 + csz_rskew) * clip(csz_volz, -1, 1) * sign(csz_rev5) - 0.03 * where(csz_mom_h2 * csz_rskew > 0.3, clip(csz_volz, -1, 1) * sign(csz_rev5), 0) + 0.02 * sign(csz_mom) * clip(csz_rng - 0.5, 0, 1) * sign(csz_rev5)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.2110039087110414,
+        "ls_ci_lo": 0.10549623655908615,
+        "ls_turn": 0.16712981180580813,
+        "rank_ic": 0.049272469285482526,
+        "lo_net_sharpe": 0.43912386302409223
+      }
+    },
+    {
+      "round": 30,
+      "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5) + 0.06 * tanh(csz_rskew * csz_volz) * sign(csz_rev5) * where(csz_mom_h2 > 0, 1, -1) - 0.04 * where(csz_mom_h2 * csz_rskew > 0.3, clip(csz_volz, -1, 1) * sign(csz_rev5), 0) + 0.03 * sign(csz_mom) * clip(csz_rng - 0.5, 0, 1) * sign(csz_rev5) * where(csz_mom_h2 > 0, 1, -1)",
+      "res": {
+        "span": 30,
+        "ls_net_sharpe": 2.1981669638419534,
+        "ls_ci_lo": 0.10507285120035825,
+        "ls_turn": 0.1669987348671052,
+        "rank_ic": 0.04920858620448248,
+        "lo_net_sharpe": 0.4030035560413121
+      }
+    }
+  ],
+  "best": {
+    "expr": "csz_tf + 0.35 * sign(csz_rev5) * clip(csz_volz, -2, 2) - 0.25 * tanh(csz_rskew) * maximum(0, csz_mom_h2) + 0.15 * where(csz_rng > 0.5, -csz_rev5, csz_rev5 * clip(csz_volz, -1, 1)) - 0.1 * tanh(csz_vwapdev) * sign(csz_mom) + 0.1 * sign(csz_mom) * clip(csz_tvol20, -1, 1) * where(csz_mom_h2 > 0, 1, -1) - 0.08 * tanh(csz_mom_h2) * where(csz_rskew > 0, 1, -1) * abs(csz_rev5)",
+    "res": {
+      "span": 30,
+      "ls_net_sharpe": 2.231943261216188,
+      "ls_ci_lo": 0.10809891701338138,
+      "ls_turn": 0.16750718404962398,
+      "rank_ic": 0.04907775580062634,
+      "lo_net_sharpe": 0.4300283943534802
+    }
+  }
+}
